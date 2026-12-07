@@ -1,0 +1,10 @@
+{
+  "id": "confirm-move",
+  "name": "Confirm Move",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Ask for confirmation before drag-and-drop moves in the file explorer.",
+  "author": "David Zech",
+  "authorUrl": "https://github.com/davidzech",
+  "isDesktopOnly": false
+}

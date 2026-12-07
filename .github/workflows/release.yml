@@ -1,0 +1,19 @@
+# Push a tag matching manifest.json's version (e.g. `1.0.0`, no "v") to publish
+# a release with the files Obsidian and BRAT download.
+name: Release
+on:
+  push:
+    tags: ["*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tag matches manifest version
+        run: test "$(jq -r .version manifest.json)" = "${GITHUB_REF_NAME}"
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" main.js manifest.json --title "$GITHUB_REF_NAME" --generate-notes
